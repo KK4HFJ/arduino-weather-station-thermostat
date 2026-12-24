@@ -14,5 +14,6 @@ jobs:
           fqbn: ${{ matrix.fqbn }}
           sketch-paths: |
             - firmware/WeatherThermostat
+            - firmware/Ds1307Clock
           libraries: |
             - name: LiquidCrystal
