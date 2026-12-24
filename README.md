@@ -12,7 +12,9 @@ Later versions: [arduino-tft-thermostat](https://github.com/KK4HFJ/arduino-tft-t
 | Path | What it is |
 |---|---|
 | `firmware/WeatherThermostat/WeatherThermostat.ino` | Cleaned-up sketch, same wiring. Reads the SHT21 directly (no library needed). Compiles in CI for Uno and Mega. |
-| `legacy/weather_thermostat_2010.ino` | Step 5 sketch as published, `#include` targets restored. Needs LibHumidity, which no longer exists. |
+| `firmware/Ds1307Clock/Ds1307Clock.ino` | DS1307 clock on a 16x2 LCD (step 6), updated for current Arduino releases. Set the time over the serial monitor: `T2026-12-25 09:42:00`. Compiles in CI; not yet run on hardware. |
+| `legacy/weather_thermostat_2010.ino` | Step 5 sketch as published, `#include` targets restored. Needs [LibHumidity](https://github.com/moderndevice/LibHumidity). |
+| `legacy/ds1307_clock_2010.ino` | Step 6 clock sketch as published in October 2010. Uses `Wire.send()`/`Wire.receive()`, which current Arduino releases no longer have. |
 
 ## Hardware
 
@@ -29,7 +31,7 @@ The SHT21 is a 3.6 V-max part. Use a breakout with its own regulator and level-s
 
 | # | Issue | Effect | Fix |
 |---|---|---|---|
-| 1 | LibHumidity (Modern Device) no longer distributed | Sketch can't be built | SHT21 read directly: trigger, wait, read 3 bytes, CRC-8 check |
+| 1 | Depends on LibHumidity (Modern Device), a separate download from 2010 | Can't be installed from the Library Manager | SHT21 read directly: trigger, wait, read 3 bytes, CRC-8 check |
 | 2 | Heat branch writes `GreenLEDPin LOW` with comment "Green LED off" | Common-anode LED: LOW = on, so "heat" lights red **and** green (yellow) | `setLed()` drives all three from one mode value |
 | 3 | A3 (pin 17) driven HIGH as sensor VCC; header says "VCC to 3v (not 5v)" | 5 V on a 3.6 V-max sensor unless the breakout has a regulator | Pin power off by default (`POWER_FROM_PINS 0`), with a warning |
 | 4 | Pins 16/17 used as sensor power after moving to a Mega | On a Mega 16/17 are TX2/RX2, not A2/A3, so the sensor gets no power | Uses `A2`/`A3` names when enabled; Mega I2C is 20/21 |
